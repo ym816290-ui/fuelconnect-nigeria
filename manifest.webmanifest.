@@ -1,0 +1,16 @@
+{
+  "id": "/fuelconnect-nigeria/",
+  "name": "FuelConnect Nigeria",
+  "short_name": "FuelConnect",
+  "description": "FuelConnect Nigeria connects fuel buyers with verified licensed petroleum suppliers across Nigeria.",
+  "start_url": "/fuelconnect-nigeria/",
+  "scope": "/fuelconnect-nigeria/",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "any",
+  "lang": "en-NG",
+  "dir": "ltr",
+  "background_color": "#FFFFFF",
+  "theme_color": "#16803C",
+  "categories": ["business", "shopping"]
+}
