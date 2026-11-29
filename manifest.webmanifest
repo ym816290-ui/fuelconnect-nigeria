@@ -6,11 +6,17 @@
   "start_url": "/fuelconnect-nigeria/",
   "scope": "/fuelconnect-nigeria/",
   "display": "standalone",
-  "display_override": ["standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
   "lang": "en-NG",
   "dir": "ltr",
   "background_color": "#FFFFFF",
   "theme_color": "#16803C",
-  "categories": ["business", "shopping"]
+  "categories": [
+    "business",
+    "shopping"
+  ]
 }
