@@ -102,3 +102,67 @@ footer {
     margin: 7px;
   }
 }
+
+/* FuelConnect mobile login form improvement */
+
+.login-container {
+  width: min(92%, 480px);
+  margin: 32px auto;
+  padding: 0 0 28px;
+  box-sizing: border-box;
+}
+
+.login-container h1 {
+  font-size: clamp(28px, 7vw, 40px);
+  margin-bottom: 12px;
+}
+
+.login-container > p {
+  line-height: 1.5;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+#loginForm label {
+  display: block;
+  margin: 7px 0 0;
+  font-weight: 600;
+}
+
+#loginForm input,
+#loginForm select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #aab8b0;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #18352b;
+  font-size: 16px;
+}
+
+#loginForm button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#loginMessage {
+  overflow-wrap: anywhere;
+}
+
