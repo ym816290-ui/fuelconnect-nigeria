@@ -43,9 +43,34 @@ const db = getFirestore(app);
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
+function showOfflineMessage() {
+  if (loginMessage) {
+    loginMessage.textContent =
+      "No Internet Connection — Please connect to the internet to use FuelConnect Nigeria.";
+  }
+}
+
+window.addEventListener("offline", showOfflineMessage);
+
+window.addEventListener("online", () => {
+  if (loginMessage) {
+    loginMessage.textContent =
+      "Internet connection restored. You can continue.";
+  }
+});
+
+if (!navigator.onLine) {
+  showOfflineMessage();
+}
+
 if (loginForm && loginMessage) {
   loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    if (!navigator.onLine) {
+      showOfflineMessage();
+      return;
+    }
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
@@ -73,10 +98,10 @@ if (loginForm && loginMessage) {
       const userData = userSnap.data();
 
       if (
-  userData.role !== selectedRole ||
-  !["active", "pending"].includes(userData.status) ||
-  (selectedRole === "buyer" && userData.status !== "active")
-) {
+        userData.role !== selectedRole ||
+        !["active", "pending"].includes(userData.status) ||
+        (selectedRole === "buyer" && userData.status !== "active")
+      ) {
         await signOut(auth);
         loginMessage.textContent =
           "Account type or account status is not valid. Please contact support.";
@@ -98,7 +123,12 @@ if (loginForm && loginMessage) {
     } catch (error) {
       console.error("FuelConnect login error:", error);
 
-      if (error.code === "auth/invalid-credential") {
+      if (
+        !navigator.onLine ||
+        error.code === "auth/network-request-failed"
+      ) {
+        showOfflineMessage();
+      } else if (error.code === "auth/invalid-credential") {
         loginMessage.textContent =
           "Email or password is incorrect.";
       } else if (error.code === "permission-denied") {
@@ -111,11 +141,18 @@ if (loginForm && loginMessage) {
     }
   });
 }
-const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+
+const forgotPasswordLink =
+  document.getElementById("forgotPasswordLink");
 
 if (forgotPasswordLink) {
   forgotPasswordLink.addEventListener("click", async (event) => {
     event.preventDefault();
+
+    if (!navigator.onLine) {
+      showOfflineMessage();
+      return;
+    }
 
     const email = document.getElementById("email").value.trim();
 
@@ -125,19 +162,27 @@ if (forgotPasswordLink) {
       return;
     }
 
-    loginMessage.textContent = "Sending password reset email...";
+    loginMessage.textContent =
+      "Sending password reset email...";
 
     try {
       await sendPasswordResetEmail(auth, email);
 
       loginMessage.textContent =
         "If an account exists with this email, a password reset link will be sent. Please check your inbox.";
+
     } catch (error) {
       console.error("Password reset error:", error);
 
-      loginMessage.textContent =
-        "Unable to send reset email. Please check your email address and try again.";
+      if (
+        !navigator.onLine ||
+        error.code === "auth/network-request-failed"
+      ) {
+        showOfflineMessage();
+      } else {
+        loginMessage.textContent =
+          "Unable to send reset email. Please check your email address and try again.";
+      }
     }
   });
 }
-
