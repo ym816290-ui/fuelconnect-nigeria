@@ -1,3 +1,4 @@
+
 {
   "id": "/fuelconnect-nigeria/",
   "name": "FuelConnect Nigeria",
@@ -18,5 +19,13 @@
   "categories": [
     "business",
     "shopping"
+  ],
+  "icons": [
+    {
+      "src": "file_0000000080d881f4beacbf87d05a5798 (1) (1).png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
+
