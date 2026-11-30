@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16803C">
+  <title>No Internet Connection | FuelConnect Nigeria</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 24px;
+      display: flex; align-items: center; justify-content: center;
+      background: #f3f8f4; color: #18352b;
+      font-family: Arial, sans-serif; text-align: center;
+    }
+    main {
+      width: 100%; max-width: 420px; padding: 34px 24px;
+      background: #fff; border-radius: 16px;
+      box-shadow: 0 5px 24px #00000012;
+    }
+    .symbol { font-size: 46px; margin-bottom: 14px; }
+    h1 { color: #075c36; font-size: 25px; margin: 0 0 12px; }
+    p { line-height: 1.6; color: #53665c; margin: 0 0 22px; }
+    button {
+      border: 0; border-radius: 7px; padding: 13px 22px;
+      background: #087443; color: #fff; font-size: 16px;
+      font-weight: bold; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="symbol" aria-hidden="true">📶</div>
+    <h1>No Internet Connection</h1>
+    <p>Please connect to the internet to use FuelConnect Nigeria. Once you are online, try again.</p>
+    <button type="button" onclick="window.location.reload()">Try Again</button>
+  </main>
+</body>
+</html>
