@@ -131,33 +131,14 @@ if (loginForm && loginMessage) {
       }
 
       currentUser = user;
-      loginMessage.textContent = "Checking your FuelConnect Passkey...";
+if (passkeySection) passkeySection.hidden = false;
 
-      try {
-        await authenticateFuelConnectPasskey(user);
-        loginMessage.textContent = "Passkey verified. Opening your dashboard...";
-        window.location.href = dashboardUrl;
-      } catch (passkeyError) {
-        if (
-          passkeyError.message ===
-          "No passkey registered for this account."
-        ) {
-          if (passkeySection) passkeySection.hidden = false;
-          loginMessage.textContent =
-            "Your account has no registered Passkey yet. Register one to continue.";
-          if (registerPasskeyButton) {
-            registerPasskeyButton.textContent = "Register Passkey";
-          }
-        } else {
-          console.error("Passkey verification error:", passkeyError);
-          loginMessage.textContent =
-            "Passkey verification was not completed. Please try again.";
-          if (passkeySection) passkeySection.hidden = false;
-          if (registerPasskeyButton) {
-            registerPasskeyButton.textContent = "Try Registering Passkey";
-          }
-        }
-      }
+loginMessage.textContent =
+  "Sign-in successful. Tap Verify Passkey to continue.";
+if (passkeyMessage) {
+  passkeyMessage.textContent =
+    "Choose Verify Passkey if you have registered one, or Register Passkey if this is your first time.";
+}
 
     } catch (error) {
       console.error("FuelConnect login error:", error);
@@ -176,6 +157,33 @@ if (loginForm && loginMessage) {
         loginMessage.textContent =
           error.message || "Unable to sign in. Please try again.";
       }
+    }
+  });
+}
+const verifyPasskeyButton =
+  document.getElementById("verifyPasskeyButton");
+
+if (verifyPasskeyButton) {
+  verifyPasskeyButton.addEventListener("click", async () => {
+    if (!currentUser || !dashboardUrl) {
+      passkeyMessage.textContent = "Please sign in first.";
+      return;
+    }
+
+    verifyPasskeyButton.disabled = true;
+    passkeyMessage.textContent =
+      "Follow your device instructions to verify your Passkey.";
+
+    try {
+      await authenticateFuelConnectPasskey(currentUser);
+      passkeyMessage.textContent =
+        "Passkey verified. Opening your dashboard...";
+      window.location.href = dashboardUrl;
+    } catch (error) {
+      console.error("Passkey verification error:", error);
+      passkeyMessage.textContent =
+        error.message || "Passkey verification failed. Please try again.";
+      verifyPasskeyButton.disabled = false;
     }
   });
 }
