@@ -1,0 +1,15 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fuelconnect-passkeys",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "PASSKEYS_DB",
+      "database_name": "fuelconnect-passkeys-db",
+      "database_id": "6e50a14d-4ea8-49c1-9bd9-ec76ec372fc5"
+    }
+  ]
+}
