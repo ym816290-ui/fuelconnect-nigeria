@@ -8,7 +8,6 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <header>
     <h2>FuelConnect Nigeria</h2>
     <p>Your Trusted Fuel Marketplace</p>
@@ -38,18 +37,21 @@
     </form>
 
     <section id="passkeySection" hidden>
-      <h3>Fingerprint / Face Unlock</h3>
-      <p>Register a passkey on this device for additional account protection.</p>
+      <h3>FuelConnect Passkey</h3>
+      <p>Use your device fingerprint, face unlock or screen lock.</p>
+
+      <button type="button" id="verifyPasskeyButton">
+        Verify Passkey
+      </button>
+
       <button type="button" id="registerPasskeyButton">
         Register Passkey
       </button>
+
       <p id="passkeyMessage" role="status"></p>
     </section>
 
-    <p>
-      <a href="#" id="forgotPasswordLink">Forgot Password?</a>
-    </p>
-
+    <p><a href="#" id="forgotPasswordLink">Forgot Password?</a></p>
     <p><a href="index.html">Back to Home</a></p>
   </main>
 
