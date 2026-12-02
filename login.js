@@ -18,6 +18,11 @@ import {
   getDoc
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+import {
+  registerFuelConnectPasskey,
+  authenticateFuelConnectPasskey
+} from "./passkey.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyDzYN13ha9KSS4Q6CNn4GiegCzeNdLfI5I",
   authDomain: "fuelconnect-nigeria.firebaseapp.com",
@@ -30,7 +35,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-const appCheck = initializeAppCheck(app, {
+initializeAppCheck(app, {
   provider: new ReCaptchaEnterpriseProvider(
     "6Lc01zQuAAAAAF311EEQsaUrN2V4LQcZDDICzRJj"
   ),
@@ -42,6 +47,12 @@ const db = getFirestore(app);
 
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
+const passkeySection = document.getElementById("passkeySection");
+const registerPasskeyButton = document.getElementById("registerPasskeyButton");
+const passkeyMessage = document.getElementById("passkeyMessage");
+
+let currentUser = null;
+let dashboardUrl = "";
 
 function showOfflineMessage() {
   if (loginMessage) {
@@ -54,13 +65,17 @@ window.addEventListener("offline", showOfflineMessage);
 
 window.addEventListener("online", () => {
   if (loginMessage) {
-    loginMessage.textContent =
-      "Internet connection restored. You can continue.";
+    loginMessage.textContent = "Internet connection restored. You can continue.";
   }
 });
 
-if (!navigator.onLine) {
-  showOfflineMessage();
+if (!navigator.onLine) showOfflineMessage();
+
+function getDashboard(role) {
+  if (role === "super_admin") return "admin.html";
+  if (role === "buyer") return "buyer-dashboard.html";
+  if (role === "supplier") return "supplier-dashboard.html";
+  return "";
 }
 
 if (loginForm && loginMessage) {
@@ -77,15 +92,13 @@ if (loginForm && loginMessage) {
     const selectedRole = document.getElementById("role").value;
 
     loginMessage.textContent = "Signing in...";
+    if (passkeySection) passkeySection.hidden = true;
 
     try {
-      const result = await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      const user = result.user;
 
-      const userRef = doc(db, "users", result.user.uid);
+      const userRef = doc(db, "users", user.uid);
       const userSnap = await getDoc(userRef);
 
       if (!userSnap.exists()) {
@@ -108,16 +121,42 @@ if (loginForm && loginMessage) {
         return;
       }
 
-      if (userData.role === "super_admin") {
-        window.location.href = "admin.html";
-      } else if (userData.role === "buyer") {
-        window.location.href = "buyer-dashboard.html";
-      } else if (userData.role === "supplier") {
-        window.location.href = "supplier-dashboard.html";
-      } else {
+      dashboardUrl = getDashboard(userData.role);
+
+      if (!dashboardUrl) {
         await signOut(auth);
         loginMessage.textContent =
           "Unrecognized account role. Please contact support.";
+        return;
+      }
+
+      currentUser = user;
+      loginMessage.textContent = "Checking your FuelConnect Passkey...";
+
+      try {
+        await authenticateFuelConnectPasskey(user);
+        loginMessage.textContent = "Passkey verified. Opening your dashboard...";
+        window.location.href = dashboardUrl;
+      } catch (passkeyError) {
+        if (
+          passkeyError.message ===
+          "No passkey registered for this account."
+        ) {
+          if (passkeySection) passkeySection.hidden = false;
+          loginMessage.textContent =
+            "Your account has no registered Passkey yet. Register one to continue.";
+          if (registerPasskeyButton) {
+            registerPasskeyButton.textContent = "Register Passkey";
+          }
+        } else {
+          console.error("Passkey verification error:", passkeyError);
+          loginMessage.textContent =
+            "Passkey verification was not completed. Please try again.";
+          if (passkeySection) passkeySection.hidden = false;
+          if (registerPasskeyButton) {
+            registerPasskeyButton.textContent = "Try Registering Passkey";
+          }
+        }
       }
 
     } catch (error) {
@@ -129,8 +168,7 @@ if (loginForm && loginMessage) {
       ) {
         showOfflineMessage();
       } else if (error.code === "auth/invalid-credential") {
-        loginMessage.textContent =
-          "Email or password is incorrect.";
+        loginMessage.textContent = "Email or password is incorrect.";
       } else if (error.code === "permission-denied") {
         loginMessage.textContent =
           "Account access is not configured yet. Please contact support.";
@@ -138,6 +176,31 @@ if (loginForm && loginMessage) {
         loginMessage.textContent =
           error.message || "Unable to sign in. Please try again.";
       }
+    }
+  });
+}
+
+if (registerPasskeyButton) {
+  registerPasskeyButton.addEventListener("click", async () => {
+    if (!currentUser || !dashboardUrl) {
+      passkeyMessage.textContent = "Please sign in first.";
+      return;
+    }
+
+    registerPasskeyButton.disabled = true;
+    passkeyMessage.textContent =
+      "Follow your device instructions to register your fingerprint, face unlock or PIN.";
+
+    try {
+      await registerFuelConnectPasskey(currentUser);
+      passkeyMessage.textContent =
+        "Passkey registered successfully. Opening your dashboard...";
+      window.location.href = dashboardUrl;
+    } catch (error) {
+      console.error("Passkey registration error:", error);
+      passkeyMessage.textContent =
+        error.message || "Unable to register Passkey. Please try again.";
+      registerPasskeyButton.disabled = false;
     }
   });
 }
@@ -162,15 +225,12 @@ if (forgotPasswordLink) {
       return;
     }
 
-    loginMessage.textContent =
-      "Sending password reset email...";
+    loginMessage.textContent = "Sending password reset email...";
 
     try {
       await sendPasswordResetEmail(auth, email);
-
       loginMessage.textContent =
         "If an account exists with this email, a password reset link will be sent. Please check your inbox.";
-
     } catch (error) {
       console.error("Password reset error:", error);
 
