@@ -133,6 +133,35 @@ async function handleRequest(request, env) {
 
   const user = await getUser(request);
   const db = env.PASSKEYS_DB;
+    if (url.pathname === "/session/verify") {
+    const body = await request.json();
+    const token = body.sessionToken;
+
+    if (!token || typeof token !== "string") {
+      return reply({ error: "Session token is required." }, 401);
+    }
+
+    const hashBuffer = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(token)
+    );
+
+    const tokenHash = Array.from(new Uint8Array(hashBuffer))
+      .map(byte => byte.toString(16).padStart(2, "0"))
+      .join("");
+
+    const session = await db.prepare(
+      `SELECT user_id, expires_at
+       FROM passkey_sessions
+       WHERE token_hash = ? AND user_id = ?`
+    ).bind(tokenHash, user.uid).first();
+
+    if (!session || session.expires_at < Math.floor(Date.now() / 1000)) {
+      return reply({ verified: false, error: "Session expired." }, 401);
+    }
+
+    return reply({ verified: true, message: "Session verified." });
+  }
 
   if (url.pathname === "/register/options") {
     const options = await generateRegistrationOptions({
