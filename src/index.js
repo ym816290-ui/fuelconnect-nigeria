@@ -92,6 +92,29 @@ async function takeChallenge(db, id, userId, purpose) {
 
   return row.challenge;
 }
+async function createPasskeySession(db, userId) {
+  const token = crypto.randomUUID() + crypto.randomUUID();
+
+  const hashBuffer = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(token)
+  );
+
+  const tokenHash = Array.from(new Uint8Array(hashBuffer))
+    .map(byte => byte.toString(16).padStart(2, "0"))
+    .join("");
+
+  const now = Math.floor(Date.now() / 1000);
+  const expiresAt = now + 300;
+
+  await db.prepare(
+    `INSERT INTO passkey_sessions
+     (token_hash, user_id, expires_at, created_at)
+     VALUES (?, ?, ?, ?)`
+  ).bind(tokenHash, userId, expiresAt, now).run();
+
+  return { token, expiresAt };
+}
 
 async function handleRequest(request, env) {
   if (request.method === "OPTIONS") {
@@ -242,7 +265,14 @@ async function handleRequest(request, env) {
       stored.credential_id
     ).run();
 
-    return reply({ verified: true, message: "Passkey accepted." });
+    const session = await createPasskeySession(db, user.uid);
+
+return reply({
+  verified: true,
+  message: "Passkey accepted.",
+  sessionToken: session.token,
+  expiresAt: session.expiresAt
+});
   }
 
   return reply({ error: "Route not found." }, 404);
