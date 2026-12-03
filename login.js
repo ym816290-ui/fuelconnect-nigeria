@@ -175,7 +175,16 @@ if (verifyPasskeyButton) {
       "Follow your device instructions to verify your Passkey.";
 
     try {
-      await authenticateFuelConnectPasskey(currentUser);
+      const result = await authenticateFuelConnectPasskey(currentUser);
+
+if (!result.sessionToken) {
+  throw new Error("Passkey session was not created. Please try again.");
+}
+
+sessionStorage.setItem(
+  "fuelconnectPasskeySession",
+  result.sessionToken
+);
       passkeyMessage.textContent =
         "Passkey verified. Opening your dashboard...";
       window.location.href = dashboardUrl;
