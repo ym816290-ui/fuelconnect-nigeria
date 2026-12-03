@@ -655,7 +655,40 @@ onAuthStateChanged(auth,async user=>{
  }
 
  try {
-  const adminDoc=await getDoc(doc(db,"users",user.uid));
+    const sessionToken = sessionStorage.getItem(
+    "fuelconnectPasskeySession"
+  );
+
+  if (!sessionToken) {
+    await signOut(auth);
+    window.location.replace("login.html");
+    return;
+  }
+
+  const idToken = await user.getIdToken();
+
+  const sessionResponse = await fetch(
+    "https://fuelconnect-passkeys.ym816290.workers.dev/session/verify",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + idToken
+      },
+      body: JSON.stringify({ sessionToken })
+    }
+  );
+
+  const sessionResult = await sessionResponse.json();
+
+  if (!sessionResponse.ok || !sessionResult.verified) {
+    sessionStorage.removeItem("fuelconnectPasskeySession");
+    await signOut(auth);
+    window.location.replace("login.html");
+    return;
+  }
+
+  const adminDoc = await getDoc(doc(db, "users", user.uid));
   if(!adminDoc.exists() ||
      adminDoc.data().role!=="super_admin" ||
      adminDoc.data().status!=="active"){
