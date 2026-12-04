@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FuelConnect Nigeria | Admin Access</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6f4;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      background: white;
+      width: min(90%, 390px);
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px #00000012;
+    }
+    h2 { color: #14532d; }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      background: #166534;
+      color: white;
+      border: 0;
+      cursor: pointer;
+    }
+    #message { color: #b42318; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h2>Super Admin Access</h2>
+    <p>Authorized FuelConnect administrator only.</p>
+
+    <form id="adminForm">
+      <input id="adminEmail" type="email"
+        placeholder="Administrator email" required>
+      <input id="adminPassword" type="password"
+        placeholder="Password" required>
+      <button type="submit">Sign In as Admin</button>
+    </form>
+
+    <section id="passkeySection" hidden>
+      <p>Verify your identity using your device Passkey.</p>
+      <button id="verifyPasskey" type="button">
+        Verify Passkey
+      </button>
+    </section>
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    import { getFirestore, doc, getDoc }
+      from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    import {
+      authenticateFuelConnectPasskey
+    } from "./passkey.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyDzYN13ha9KSS4Q6CNn4GiegCzeNdLfI5I",
+  authDomain: "fuelconnect-nigeria.firebaseapp.com",
+  projectId: "fuelconnect-nigeria",
+  storageBucket: "fuelconnect-nigeria.firebasestorage.app",
+  messagingSenderId: "346356529363",
+  appId: "1:346356529363:web:e3ba160b4dd76f1ae5fc26",
+  measurementId: "G-YNT0B08YF1"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("adminForm");
+    const message = document.getElementById("message");
+    const passkeySection = document.getElementById("passkeySection");
+    const verifyButton = document.getElementById("verifyPasskey");
+
+    let adminUser = null;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "Checking administrator account...";
+
+      try {
+        const credential = await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPassword").value
+        );
+
+        const user = credential.user;
+        const adminSnap = await getDoc(doc(db, "users", user.uid));
+
+        if (
+          !adminSnap.exists() ||
+          adminSnap.data().role !== "super_admin" ||
+          adminSnap.data().status !== "active"
+        ) {
+          await signOut(auth);
+          throw new Error("Administrator access denied.");
+        }
+
+        adminUser = user;
+        passkeySection.hidden = false;
+        message.textContent =
+          "Account verified. Now verify your Passkey.";
+
+      } catch (error) {
+        message.textContent =
+          error.message || "Unable to verify administrator.";
+      }
+    });
+
+    verifyButton.addEventListener("click", async () => {
+      if (!adminUser) return;
+
+      try {
+        message.textContent = "Waiting for Passkey verification...";
+
+        const result =
+          await authenticateFuelConnectPasskey(adminUser);
+
+        if (!result.sessionToken) {
+          throw new Error("Secure session was not created.");
+        }
+
+        sessionStorage.setItem(
+          "fuelconnectPasskeySession",
+          result.sessionToken
+        );
+
+        window.location.replace("admin.html");
+
+      } catch (error) {
+        message.textContent =
+          error.message || "Passkey verification failed.";
+      }
+    });
+  </script>
+</body>
+</html>
