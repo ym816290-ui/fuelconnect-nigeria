@@ -487,9 +487,24 @@ quotationsBox.appendChild(card);
 }
 
 
-  async function loadMarketplace() {
-  marketplaceMessage.textContent = "Loading available products...";
+  
+async function loadMarketplace() {
+  const selectedCategory = new URLSearchParams(
+    window.location.search
+  ).get("product");
+
+  const allowedProducts = ["PMS", "AGO", "DPK", "ATK", "LPG"];
+
+  const categoryFilter = allowedProducts.includes(selectedCategory)
+    ? selectedCategory
+    : "";
+
+  marketplaceMessage.textContent = categoryFilter
+    ? "Loading " + categoryFilter + " products..."
+    : "Loading available products...";
+
   marketplaceListings.replaceChildren();
+
 
   try {
     const suppliersQuery = query(
@@ -520,6 +535,11 @@ quotationsBox.appendChild(card);
 
       listingsSnapshot.forEach((listingDoc) => {
         const item = listingDoc.data();
+        
+  if (categoryFilter && item.product !== categoryFilter) {
+    return;
+  }
+
 
         const card = document.createElement("div");
         card.className = "card";
