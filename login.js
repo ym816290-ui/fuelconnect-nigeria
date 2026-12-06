@@ -187,7 +187,19 @@ sessionStorage.setItem(
 );
       passkeyMessage.textContent =
         "Passkey verified. Opening your dashboard...";
-      window.location.href = dashboardUrl;
+      const requestedProduct = new URLSearchParams(
+  window.location.search
+).get("product");
+
+const allowedProducts = ["PMS", "AGO", "DPK", "ATK", "LPG"];
+
+const destination =
+  dashboardUrl === "buyer-dashboard.html" &&
+  allowedProducts.includes(requestedProduct)
+    ? dashboardUrl + "?product=" + encodeURIComponent(requestedProduct)
+    : dashboardUrl;
+
+window.location.href = destination;
     } catch (error) {
       console.error("Passkey verification error:", error);
       passkeyMessage.textContent =
@@ -212,7 +224,19 @@ if (registerPasskeyButton) {
       await registerFuelConnectPasskey(currentUser);
       passkeyMessage.textContent =
         "Passkey registered successfully. Opening your dashboard...";
-      window.location.href = dashboardUrl;
+      const requestedProduct = new URLSearchParams(
+  window.location.search
+).get("product");
+
+const allowedProducts = ["PMS", "AGO", "DPK", "ATK", "LPG"];
+
+const destination =
+  dashboardUrl === "buyer-dashboard.html" &&
+  allowedProducts.includes(requestedProduct)
+    ? dashboardUrl + "?product=" + encodeURIComponent(requestedProduct)
+    : dashboardUrl;
+
+window.location.href = destination;
     } catch (error) {
       console.error("Passkey registration error:", error);
       passkeyMessage.textContent =
