@@ -166,3 +166,103 @@ footer {
   overflow-wrap: anywhere;
 }
 
+
+
+/* FUELCONNECT BUYER DASHBOARD DESIGN */
+
+.login-container:has(#marketplaceSection) {
+  max-width: 1000px;
+  width: 94%;
+  margin: 25px auto;
+  padding: 24px;
+  background: #f5f8f6;
+  border-radius: 16px;
+}
+
+.login-container:has(#marketplaceSection) > h1 {
+  color: #087443;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.login-container:has(#marketplaceSection) > p {
+  color: #52645a;
+}
+
+.login-container:has(#marketplaceSection) .card {
+  background: #ffffff;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 14px;
+  border: 1px solid #e2ebe5;
+  border-left: 5px solid #07834b;
+  box-shadow: 0 5px 18px #123c2510;
+}
+
+.login-container:has(#marketplaceSection) .card h2 {
+  color: #087443;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+#accountDetails,
+#myPurchaseRequests,
+#buyerNotifications,
+#buyerQuotations {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#marketplaceListings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+#marketplaceListings .card {
+  border-left: 5px solid #ff982e;
+}
+
+#purchaseRequestForm input,
+#purchaseRequestForm textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccd9d0;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+#purchaseRequestForm button,
+#signOutButton {
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #087443;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#signOutButton {
+  background: #b42318;
+  width: 100%;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .login-container:has(#marketplaceSection) {
+    width: 96%;
+    padding: 14px;
+    margin: 12px auto;
+  }
+
+  .login-container:has(#marketplaceSection) .card {
+    padding: 16px;
+  }
+
+  #marketplaceListings {
+    grid-template-columns: 1fr;
+  }
+}
