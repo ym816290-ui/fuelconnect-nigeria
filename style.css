@@ -349,3 +349,113 @@ footer {
     padding: 16px;
   }
 }
+
+
+/* FUELCONNECT SUPER ADMIN DASHBOARD DESIGN */
+
+.container:has(#quotationMonitoringSection) {
+  max-width: 1150px;
+  width: 94%;
+  margin: 25px auto;
+  padding: 22px;
+  background: #f3f6fa;
+  border-radius: 16px;
+}
+
+.container:has(#quotationMonitoringSection) .topbar {
+  background: #073b2a;
+  color: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.container:has(#quotationMonitoringSection) .topbar h2 {
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.container:has(#quotationMonitoringSection) .card {
+  background: #ffffff;
+  padding: 22px;
+  margin: 18px 0;
+  border-radius: 14px;
+  border: 1px solid #e0e7ed;
+  border-left: 5px solid #087443;
+  box-shadow: 0 5px 18px #102b4510;
+}
+
+.container:has(#quotationMonitoringSection) .card h2 {
+  color: #087443;
+  font-size: 20px;
+}
+
+.container:has(#quotationMonitoringSection) .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+}
+
+.container:has(#quotationMonitoringSection) .stat {
+  background: #edf6f0;
+  padding: 18px;
+  border-radius: 11px;
+  color: #315442;
+  font-weight: 600;
+}
+
+.container:has(#quotationMonitoringSection) .stat strong {
+  display: block;
+  color: #087443;
+  font-size: 27px;
+  margin-top: 8px;
+}
+
+.container:has(#quotationMonitoringSection) input,
+.container:has(#quotationMonitoringSection) select,
+.container:has(#quotationMonitoringSection) textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 14px;
+  border: 1px solid #ccd7df;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.container:has(#quotationMonitoringSection) button {
+  min-height: 43px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #087443;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.container:has(#quotationMonitoringSection) #logoutButton {
+  background: #b42318;
+}
+
+.container:has(#quotationMonitoringSection) .muted {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .container:has(#quotationMonitoringSection) {
+    width: 96%;
+    padding: 12px;
+    margin: 12px auto;
+  }
+
+  .container:has(#quotationMonitoringSection) .card {
+    padding: 15px;
+  }
+
+  .container:has(#quotationMonitoringSection) .topbar {
+    padding: 18px;
+  }
+}
