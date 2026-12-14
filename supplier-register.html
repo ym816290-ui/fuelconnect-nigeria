@@ -4,238 +4,380 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Supplier Registration - FuelConnect Nigeria</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Register as a petroleum supplier on FuelConnect Nigeria.">
+  <title>Supplier Registration | FuelConnect Nigeria</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f3f7f4;
+      color: #222;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    }
+
+    h1 {
+      color: #087b3e;
+      text-align: center;
+      font-size: 27px;
+    }
+
+    p {
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      background: white;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 6px;
+      background: #087b3e;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 18px;
+      padding: 12px;
+      background: #fff4e5;
+      border-left: 4px solid #ed8b20;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    #supplierMessage {
+      margin-top: 15px;
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: #087b3e; }
+
+    .home-link {
+      margin-top: 22px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .container {
+        margin: 15px auto;
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header>
-    <h1>FuelConnect Nigeria</h1>
-    <h2>Supplier Registration</h2>
-  </header>
+<div class="container">
 
-  <main>
-    <form id="supplierForm">
-      <label for="business">Business Name</label>
-      <input id="business" type="text" required>
+  <h1>Supplier Registration</h1>
 
-      <label for="fullname">Contact Person's Full Name</label>
-      <input id="fullname" type="text" required>
+  <p>
+    Welcome to FuelConnect Nigeria. Register your business
+    to connect with petroleum buyers across Nigeria.
+  </p>
 
-      <label for="phone">Business Phone Number</label>
-      <input id="phone" type="tel" required>
+  <form id="supplierForm">
 
-      <label for="email">Business Email Address</label>
-      <input id="email" type="email" required>
+    <label for="business">Business Name</label>
+    <input id="business" type="text" required>
 
-      <label for="password">Password</label>
-      <input id="password" type="password" minlength="8" required>
+    <label for="fullname">Contact Person's Full Name</label>
+    <input id="fullname" type="text" required>
 
-      <label for="state">State</label>
-      <select id="state" required>
-        <option value="">Select State</option>
-        <option>Abia</option><option>Adamawa</option>
-        <option>Akwa Ibom</option><option>Anambra</option>
-        <option>Bauchi</option><option>Bayelsa</option>
-        <option>Benue</option><option>Borno</option>
-        <option>Cross River</option><option>Delta</option>
-        <option>Ebonyi</option><option>Edo</option>
-        <option>Ekiti</option><option>Enugu</option>
-        <option>FCT</option><option>Gombe</option>
-        <option>Imo</option><option>Jigawa</option>
-        <option>Kaduna</option><option>Kano</option>
-        <option>Katsina</option><option>Kebbi</option>
-        <option>Kogi</option><option>Kwara</option>
-        <option>Lagos</option><option>Nasarawa</option>
-        <option>Niger</option><option>Ogun</option>
-        <option>Ondo</option><option>Osun</option>
-        <option>Oyo</option><option>Plateau</option>
-        <option>Rivers</option><option>Sokoto</option>
-        <option>Taraba</option><option>Yobe</option>
-        <option>Zamfara</option>
-      </select>
+    <label for="phone">Business Phone Number</label>
+    <input id="phone" type="tel" required>
 
-      <label for="products">Products Supplied</label>
-      <select id="products" required>
-        <option value="">Select Product</option>
-        <option value="PMS">PMS</option>
-        <option value="AGO">AGO</option>
-        <option value="DPK">DPK</option>
-        <option value="ATK">ATK</option>
-        <option value="LPG">LPG</option>
-        <option value="Multiple Products">Multiple Products</option>
-      </select>
+    <label for="email">Business Email Address</label>
+    <input id="email" type="email" required>
 
-      <label for="licence">Licence Type or Reference</label>
-      <input
-  id="licence"
-  type="text"
-  placeholder="Enter your NMDPRA Licence Number or Reference"
-  required
->
+    <label for="password">Create Password</label>
+    <input id="password" type="password" minlength="8" required>
 
-      <label for="location">Business Address / Location</label>
-      <textarea id="location" required></textarea>
+    <label for="state">State</label>
+    <select id="state" required>
+      <option value="">Select State</option>
+      <option>Abia</option>
+      <option>Adamawa</option>
+      <option>Akwa Ibom</option>
+      <option>Anambra</option>
+      <option>Bauchi</option>
+      <option>Bayelsa</option>
+      <option>Benue</option>
+      <option>Borno</option>
+      <option>Cross River</option>
+      <option>Delta</option>
+      <option>Ebonyi</option>
+      <option>Edo</option>
+      <option>Ekiti</option>
+      <option>Enugu</option>
+      <option>FCT</option>
+      <option>Gombe</option>
+      <option>Imo</option>
+      <option>Jigawa</option>
+      <option>Kaduna</option>
+      <option>Kano</option>
+      <option>Katsina</option>
+      <option>Kebbi</option>
+      <option>Kogi</option>
+      <option>Kwara</option>
+      <option>Lagos</option>
+      <option>Nasarawa</option>
+      <option>Niger</option>
+      <option>Ogun</option>
+      <option>Ondo</option>
+      <option>Osun</option>
+      <option>Oyo</option>
+      <option>Plateau</option>
+      <option>Rivers</option>
+      <option>Sokoto</option>
+      <option>Taraba</option>
+      <option>Yobe</option>
+      <option>Zamfara</option>
+    </select>
 
-      <button type="submit" id="submitButton">
-        Submit Supplier Registration
-      </button>
+    <label for="products">Products Supplied</label>
+    <select id="products" required>
+      <option value="">Select Product</option>
+      <option value="PMS">PMS</option>
+      <option value="AGO">AGO</option>
+      <option value="DPK">DPK</option>
+      <option value="ATK">ATK</option>
+      <option value="LPG">LPG</option>
+      <option value="Multiple Products">Multiple Products</option>
+    </select>
 
-      <p id="supplierMessage" role="status"></p>
-    </form>
+    <label for="licence">Licence Type or Reference</label>
+    <input
+      id="licence"
+      type="text"
+      placeholder="Enter your NMDPRA Licence Number or Reference"
+      required
+    >
 
-    <p>
-      Supplier accounts remain pending until business details and
-      applicable regulatory licences are reviewed. Registration
-      does not mean licence verification or approval.
-    </p>
-  </main>
+    <label for="location">Business Address / Location</label>
+    <textarea id="location" required></textarea>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import {
-  initializeAppCheck,
-  ReCaptchaEnterpriseProvider
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
+    <button type="submit" id="submitButton">
+      Submit Supplier Registration
+    </button>
 
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendEmailVerification,
-      reload,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    <p id="supplierMessage" role="status" aria-live="polite"></p>
 
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  </form>
 
-    // Replace these values with the exact config from buyer-register.html
-    const firebaseConfig = {
-        apiKey: "AIzaSyDzYN13ha9KSS4Q6CNn4GiegCzeNdLfI5I",
-  authDomain: "fuelconnect-nigeria.firebaseapp.com",
-  projectId: "fuelconnect-nigeria",
-  storageBucket: "fuelconnect-nigeria.firebasestorage.app",
-  messagingSenderId: "346356529363",
-  appId: "1:346356529363:web:e3ba160b4dd76f1ae5fc26",
-  measurementId: "G-YNT0B08YF1"
-    };
+  <div class="notice">
+    <strong>Important:</strong>
+    Supplier accounts remain pending until business details
+    and applicable regulatory licences are reviewed.
+    Registration does not mean licence verification or approval.
+  </div>
 
-    const app = initializeApp(firebaseConfig);
+  <p class="home-link">
+    <a href="index.html">Back to Home</a>
+  </p>
 
-const appCheck = initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider(
-    "6Lc01zQuAAAAAF311EEQsaUrN2V4LQcZDDICzRJj"
-  ),
-  isTokenAutoRefreshEnabled: true
-});
+</div>
 
-const auth = getAuth(app);
-const db = getFirestore(app);
+<script type="module">
+  import {
+    initializeApp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-    const form = document.getElementById("supplierForm");
-    const message = document.getElementById("supplierMessage");
-    const button = document.getElementById("submitButton");
+  import {
+    initializeAppCheck,
+    ReCaptchaEnterpriseProvider
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    sendEmailVerification,
+    reload,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-      const email = document.getElementById("email").value.trim().toLowerCase();
-      const password = document.getElementById("password").value;
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-      button.disabled = true;
-      message.textContent = "Please wait...";
+  const firebaseConfig = {
+    apiKey: "AIzaSyDzYN13ha9KSS4Q6CNn4GiegCzeNdLfI5I",
+    authDomain: "fuelconnect-nigeria.firebaseapp.com",
+    projectId: "fuelconnect-nigeria",
+    storageBucket: "fuelconnect-nigeria.firebasestorage.app",
+    messagingSenderId: "346356529363",
+    appId: "1:346356529363:web:e3ba160b4dd76f1ae5fc26",
+    measurementId: "G-YNT0B08YF1"
+  };
 
-      try {
-        let user = auth.currentUser;
+  const app = initializeApp(firebaseConfig);
 
-if (user && user.email.toLowerCase() !== email) {
-  await signOut(auth);
-  user = null;
-}
+  initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider(
+      "6Lc01zQuAAAAAF311EEQsaUrN2V4LQcZDDICzRJj"
+    ),
+    isTokenAutoRefreshEnabled: true
+  });
 
-        if (!user) {
-          try {
-            const credential = await createUserWithEmailAndPassword(
-              auth, email, password
-            );
-            user = credential.user;
-            await sendEmailVerification(user);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-            message.textContent =
-              "Verification email sent. Verify your email, then return here and submit this form again.";
+  const form = document.getElementById("supplierForm");
+  const message = document.getElementById("supplierMessage");
+  const button = document.getElementById("submitButton");
 
-            button.disabled = false;
-            return;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-          } catch (error) {
-            if (error.code !== "auth/email-already-in-use") {
-              throw error;
-            }
+    const email = document.getElementById("email")
+      .value.trim().toLowerCase();
 
-            const credential = await signInWithEmailAndPassword(
-              auth, email, password
-            );
-            user = credential.user;
-          }
-        }
+    const password = document.getElementById("password").value;
 
-        if (user.email.toLowerCase() !== email) {
-          throw new Error("Please sign in with the email entered in this form.");
-        }
+    button.disabled = true;
+    message.textContent = "Please wait...";
 
-        await reload(user);
+    try {
+      let user = auth.currentUser;
 
-        if (!user.emailVerified) {
+      if (user && user.email.toLowerCase() !== email) {
+        await signOut(auth);
+        user = null;
+      }
+
+      if (!user) {
+        try {
+          const credential = await createUserWithEmailAndPassword(
+            auth, email, password
+          );
+
+          user = credential.user;
+          await sendEmailVerification(user);
+
           message.textContent =
-            "Please verify your email first. Open the verification email, then submit this form again.";
+            "Verification email sent. Verify your email, then return here and submit this form again.";
+
           button.disabled = false;
           return;
+
+        } catch (error) {
+          if (error.code !== "auth/email-already-in-use") {
+            throw error;
+          }
+
+          const credential = await signInWithEmailAndPassword(
+            auth, email, password
+          );
+
+          user = credential.user;
         }
-
-        await user.getIdToken(true);
-
-        const userRef = doc(db, "users", user.uid);
-        const existing = await getDoc(userRef);
-
-        if (existing.exists()) {
-          throw new Error("This account already has a registered profile.");
-        }
-
-        const supplierData = {
-          business: document.getElementById("business").value.trim(),
-          fullname: document.getElementById("fullname").value.trim(),
-          phone: document.getElementById("phone").value.trim(),
-          email: user.email,
-          state: document.getElementById("state").value,
-          products: document.getElementById("products").value,
-          licence: document.getElementById("licence").value.trim(),
-          location: document.getElementById("location").value.trim(),
-          role: "supplier",
-          status: "pending",
-          createdAt: serverTimestamp()
-        };
-
-        await setDoc(userRef, supplierData);
-
-        message.textContent =
-          "Supplier registration submitted. Your account is pending review.";
-
-        form.reset();
-
-      } catch (error) {
-        console.error(error);
-        message.textContent =
-          "Registration error: " + error.message;
-      } finally {
-        button.disabled = false;
       }
-    });
-  </script>
+
+      if (user.email.toLowerCase() !== email) {
+        throw new Error(
+          "Please sign in with the email entered in this form."
+        );
+      }
+
+      await reload(user);
+
+      if (!user.emailVerified) {
+        message.textContent =
+          "Please verify your email first. Open the verification email, then submit this form again.";
+
+        button.disabled = false;
+        return;
+      }
+
+      await user.getIdToken(true);
+
+      const userRef = doc(db, "users", user.uid);
+      const existing = await getDoc(userRef);
+
+      if (existing.exists()) {
+        throw new Error(
+          "This account already has a registered profile."
+        );
+      }
+
+      const supplierData = {
+        business: document.getElementById("business").value.trim(),
+        fullname: document.getElementById("fullname").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: user.email,
+        state: document.getElementById("state").value,
+        products: document.getElementById("products").value,
+        licence: document.getElementById("licence").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        role: "supplier",
+        status: "pending",
+        createdAt: serverTimestamp()
+      };
+
+      await setDoc(userRef, supplierData);
+
+      message.textContent =
+        "Supplier registration submitted. Your account is pending review.";
+
+      form.reset();
+
+    } catch (error) {
+      console.error(error);
+      message.textContent =
+        "Registration error: " + error.message;
+
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
 </body>
 </html>
-
