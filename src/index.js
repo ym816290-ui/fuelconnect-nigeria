@@ -58,9 +58,10 @@ async function getUser(request) {
   if (!payload.sub) throw new Error("Invalid user account.");
 
   return {
-    uid: payload.sub,
-    email: payload.email || "FuelConnect user"
-  };
+  uid: payload.sub,
+  email: payload.email || "FuelConnect user",
+  authTime: payload.auth_time
+};
 }
 
 async function saveChallenge(db, userId, challenge, purpose) {
