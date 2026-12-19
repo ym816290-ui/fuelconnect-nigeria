@@ -47,19 +47,6 @@ async function getUser(request) {
   if (!header.startsWith("Bearer ")) {
     throw new Error("Please sign in first.");
   }
-  function requireRecentAuthentication(user) {
-  const now = Math.floor(Date.now() / 1000);
-
-  if (
-    !Number.isInteger(user.authTime) ||
-    now - user.authTime > 300 ||
-    user.authTime > now + 60
-  ) {
-    throw new Error(
-      "Please sign in again before deleting your account."
-    );
-  }
-}
 
   const token = header.slice(7);
 
@@ -75,6 +62,19 @@ async function getUser(request) {
   email: payload.email || "FuelConnect user",
   authTime: payload.auth_time
 };
+}
+function requireRecentAuthentication(user) {
+  const now = Math.floor(Date.now() / 1000);
+
+  if (
+    !Number.isInteger(user.authTime) ||
+    now - user.authTime > 300 ||
+    user.authTime > now + 60
+  ) {
+    throw new Error(
+      "Please sign in again before deleting your account."
+    );
+  }
 }
 
 async function saveChallenge(db, userId, challenge, purpose) {
